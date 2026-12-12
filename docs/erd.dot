@@ -1,0 +1,51 @@
+digraph ERD {
+  graph [rankdir=LR, fontname="Helvetica", pad=0.4, nodesep=0.5, ranksep=1.0, bgcolor=white];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, arrowhead=crow, arrowtail=tee, dir=both, color="#12326b"];
+
+  organisasi [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#12326b"><FONT COLOR="white"><B>organisasi</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id_organisasi</TD></TR><TR><TD ALIGN="LEFT">nama_organisasi (UQ)</TD></TR>
+    <TR><TD ALIGN="LEFT">email</TD></TR><TR><TD ALIGN="LEFT">no_telp</TD></TR></TABLE>>];
+  lokasi [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#12326b"><FONT COLOR="white"><B>lokasi</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id_lokasi</TD></TR><TR><TD ALIGN="LEFT">nama_lokasi</TD></TR>
+    <TR><TD ALIGN="LEFT">alamat</TD></TR><TR><TD ALIGN="LEFT">kota</TD></TR></TABLE>>];
+  relawan [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#12326b"><FONT COLOR="white"><B>relawan</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id_relawan</TD></TR><TR><TD ALIGN="LEFT">nim (UQ)</TD></TR><TR><TD ALIGN="LEFT">nama</TD></TR>
+    <TR><TD ALIGN="LEFT">email, no_hp</TD></TR><TR><TD ALIGN="LEFT">prodi, angkatan</TD></TR><TR><TD ALIGN="LEFT">tgl_daftar</TD></TR></TABLE>>];
+  kegiatan [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#0b63c5"><FONT COLOR="white"><B>kegiatan</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id_kegiatan</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> id_organisasi</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> id_lokasi</TD></TR>
+    <TR><TD ALIGN="LEFT">nama_kegiatan, deskripsi</TD></TR><TR><TD ALIGN="LEFT">tgl_mulai, tgl_selesai</TD></TR><TR><TD ALIGN="LEFT">kuota, status</TD></TR></TABLE>>];
+  pendaftaran_relawan [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#0b63c5"><FONT COLOR="white"><B>pendaftaran_relawan</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id_pendaftaran</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> id_relawan</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> id_kegiatan</TD></TR>
+    <TR><TD ALIGN="LEFT">tgl_pendaftaran, status</TD></TR><TR><TD ALIGN="LEFT">UQ(id_relawan, id_kegiatan)</TD></TR></TABLE>>];
+  tugas_relawan [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#0b63c5"><FONT COLOR="white"><B>tugas_relawan</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id_tugas</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> id_pendaftaran</TD></TR>
+    <TR><TD ALIGN="LEFT">nama_tugas, deskripsi</TD></TR><TR><TD ALIGN="LEFT">status</TD></TR></TABLE>>];
+  kehadiran [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#0b63c5"><FONT COLOR="white"><B>kehadiran</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id_kehadiran</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> id_pendaftaran</TD></TR>
+    <TR><TD ALIGN="LEFT">tanggal, status</TD></TR><TR><TD ALIGN="LEFT">jam_masuk, jam_keluar</TD></TR><TR><TD ALIGN="LEFT">UQ(id_pendaftaran, tanggal)</TD></TR></TABLE>>];
+  dokumentasi [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#0b63c5"><FONT COLOR="white"><B>dokumentasi</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id_dokumentasi</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B> id_kegiatan</TD></TR>
+    <TR><TD ALIGN="LEFT">judul, jenis, tautan</TD></TR><TR><TD ALIGN="LEFT">penerima_manfaat, tgl_upload</TD></TR></TABLE>>];
+  log_pendaftaran [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD BGCOLOR="#777"><FONT COLOR="white"><B>log_pendaftaran</B> (diisi trigger)</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>PK</B> id_log</TD></TR><TR><TD ALIGN="LEFT">id_pendaftaran</TD></TR>
+    <TR><TD ALIGN="LEFT">status_lama, status_baru</TD></TR><TR><TD ALIGN="LEFT">waktu_ubah</TD></TR></TABLE>>];
+
+  organisasi -> kegiatan [label="1 : N menyelenggarakan"];
+  lokasi -> kegiatan [label="1 : N tempat"];
+  relawan -> pendaftaran_relawan [label="1 : N mendaftar"];
+  kegiatan -> pendaftaran_relawan [label="1 : N dimiliki"];
+  pendaftaran_relawan -> tugas_relawan [label="1 : N"];
+  pendaftaran_relawan -> kehadiran [label="1 : N"];
+  kegiatan -> dokumentasi [label="1 : N"];
+  pendaftaran_relawan -> log_pendaftaran [style=dashed, label="dicatat trigger", arrowhead=none, arrowtail=none];
+}

@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+:root{--ink:#17261f;--muted:#5d6f66;--bg:#f3f5fa;--line:#dfe8e3;--green:#1f55c4;--deep:#10234f;--sun:#ffc247;--red:#b83a32}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+nav{position:fixed;inset:0 auto 0 0;width:230px;background:var(--deep);padding:24px 14px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+nav b{color:var(--sun);font-size:19px;padding:0 12px 20px}
+nav a{color:#ccd8f5;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
+nav a:hover{background:#ffffff14;color:#fff}
+nav a.active{background:var(--sun);color:var(--deep);font-weight:700}
+.wrap{margin-left:230px}
+main{max-width:1150px;margin:0 auto;padding:30px 28px}
+h1{font-size:28px;margin:0 0 22px;letter-spacing:-.02em}
+h2{font-size:16px;margin:28px 0 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px;overflow-x:auto}
+.card>h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--muted)}
+.stat b{display:block;font-size:34px;color:var(--green);line-height:1.2}
+.stat:first-child{background:var(--green);color:#e4ecff;border-color:var(--green)}
+.stat:first-child b{color:#fff}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#e9eefb;color:var(--deep);font-weight:600;white-space:nowrap}
+tr:hover td{background:#f7f9fe}
+input,select,textarea{font:inherit;color:inherit;background:#fff;padding:9px 11px;border:1px solid #c8d6ce;border-radius:8px;max-width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+label{display:block;font-weight:600;font-size:13px}
+.card form[method=post]:not(.inline){display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:end}
+.card form:not(.inline) label>:is(input,select,textarea){display:block;width:100%;margin-top:5px;font-weight:400}
+form p{grid-column:1/-1;margin:4px 0 0}
+form[method=get]{margin-bottom:14px}
+form.inline{display:inline-block;margin:2px 0}
+button,.btn{display:inline-block;font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--green);color:#fff;border:1px solid var(--green);padding:8px 15px;border-radius:8px;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{filter:brightness(1.12)}
+button.del{background:#fff;color:var(--red);border-color:#e5b9b5}
+button.del:hover{background:#fdeceb}
+.badge{display:inline-block;padding:3px 11px;border-radius:20px;font-size:12px;font-weight:600}
+.b-ok{background:#d8f1e4;color:#0b5c40}.b-wait{background:#fff0cc;color:#7a5200}.b-no{background:#fbe0de;color:#922b24}
+.flash{padding:12px 16px;border-radius:10px;margin-bottom:18px;font-weight:600}
+.flash.ok{background:#d8f1e4}.flash.err,.err-list{background:#fbe0de;color:#922b24}
+.err-list{padding:8px 12px;border-radius:8px;margin-bottom:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:800px){
+nav{position:static;width:auto;flex-direction:row;overflow-x:auto;padding:10px;align-items:center;white-space:nowrap}
+nav b{padding:0 10px}.wrap{margin-left:0}main{padding:20px 14px}}
+
+/* Animasi */
+@keyframes muncul{from{opacity:0;transform:translateY(14px)}}
+@keyframes geser{from{opacity:0;transform:translateX(40px)}}
+main{animation:muncul .5s ease}
+.stat,.card{transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-5px);box-shadow:0 10px 24px #10234f26}
+.card:hover{box-shadow:0 8px 24px #10234f14}
+nav a,button,.btn,tr td{transition:background .2s,color .2s,transform .2s,filter .2s}
+nav a:hover{transform:translateX(5px)}
+button:hover,.btn:hover{transform:translateY(-2px)}
+.flash{animation:geser .4s ease;transition:opacity .5s}
+.flash.hilang{opacity:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
